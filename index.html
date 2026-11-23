@@ -753,6 +753,10 @@
     .np-card { background: radial-gradient(120% 90% at 10% 10%, rgba(245,170,188, .35), transparent 60%), var(--paper);
       border: 1.5px solid rgba(52, 57, 74, .55); border-radius: var(--hand-box); box-shadow: 4px 5px 0 rgba(52, 57, 74, .10); }
     .build-card { background: radial-gradient(120% 90% at 90% 10%, rgba(249,200,212, .45), transparent 60%), var(--paper); }
+    /* right-now cards: frosted glass too, no gradients */
+    .np-card, .build-card, .np-card.build-card { background: rgba(255, 255, 255, .5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .85); border-radius: 18px; box-shadow: 0 12px 34px rgba(70, 90, 140, .14); }
+    .np-card:hover { background: rgba(255, 255, 255, .64); box-shadow: 0 16px 38px rgba(70, 90, 140, .2); }
     .np-pill { background: var(--ink); color: var(--paper); border-radius: 10px 3px 9px 4px / 4px 9px 3px 10px; }
     .np-dots i { background: rgba(52, 57, 74, .25); } .np-dots i.on { background: var(--ink); }
     .check.done .tick { background: var(--ink); border-color: var(--ink); } .tick { border-color: rgba(52, 57, 74, .5); }
@@ -990,7 +994,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261122g"></script>
+  <script src="content.js?v=20261122h"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
