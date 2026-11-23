@@ -136,6 +136,8 @@ window.SITE = {
     },
   ],
 
+  // "recent projects" carousel: newest first. To add one, copy a block below and paste it at the TOP
+  // of this list, the carousel, the numbering (01, 02, ...) and the counter all update by themselves.
   projects: [
     {
       emoji: "🗣️", title: "speak-easy", year: "2026",

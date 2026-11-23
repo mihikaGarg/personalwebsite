@@ -304,7 +304,26 @@
     .tile:hover .open, .tile:focus-visible .open { opacity: 1; transform: none; }
 
     /* projects */
-    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 22px; }
+    /* recent projects: a swipeable carousel that bleeds off the right edge */
+    .car { margin-right: calc(50% - 50vw); }
+    .projects { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+      padding: 14px calc(50vw - 50% + 40px) 30px 4px; margin-left: -4px; cursor: grab; outline: none; }
+    .projects::-webkit-scrollbar { display: none; }
+    .projects.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .projects.dragging * { pointer-events: none; }
+    .project { flex: 0 0 min(86%, 430px); scroll-snap-align: start; min-height: 320px; user-select: none; -webkit-user-select: none; }
+    .project p { flex: 1; }
+    .car-ui { display: flex; align-items: center; gap: 22px; margin-top: 4px; max-width: 1100px; }
+    .car-count { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--cream-soft); min-width: 74px; font-variation-settings: "SOFT" 100, "WONK" 1; }
+    .car-line { flex: 1; height: 2px; background: rgba(59, 68, 96, .18); border-radius: 2px; overflow: hidden; }
+    .car-line i { display: block; height: 100%; width: 100%; background: var(--ink); border-radius: 2px; transform-origin: left; transform: scaleX(.2); transition: transform .25s ease-out; }
+    .car-btns { display: flex; gap: 10px; }
+    .car-btns button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 20px; cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink); transition: transform .2s, box-shadow .2s, background .2s, opacity .2s; }
+    .car-btns button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); background: #f9d0da; }
+    .car-btns button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .car-btns button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+    @media (max-width: 700px) { .project { flex-basis: 82%; } .car-ui { gap: 14px; } .car-btns button { width: 42px; height: 42px; } }
     .project .pnum { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--cream-soft); }
     .project {
       text-align: left; padding: 28px; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
@@ -823,8 +842,18 @@
   <section class="scene" id="projects">
     <div class="scene-bg" id="projectsBg"></div>
     <div class="inner">
-      <div class="heading reveal"><h2>projects</h2></div>
-      <div class="projects" id="projectsGrid"></div>
+      <div class="heading reveal"><h2>recent <em>projects</em></h2></div>
+      <div class="car reveal">
+        <div class="projects" id="projectsGrid" tabindex="0" aria-label="Recent projects"></div>
+      </div>
+      <div class="car-ui">
+        <div class="car-count" id="carCount" aria-live="polite"></div>
+        <div class="car-line" aria-hidden="true"><i id="carBar"></i></div>
+        <div class="car-btns">
+          <button type="button" id="carPrev" aria-label="Previous project">←</button>
+          <button type="button" id="carNext" aria-label="Next project">→</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -958,7 +987,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261117e"></script>
+  <script src="content.js?v=20261122e"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
@@ -1050,13 +1079,78 @@
 
     bg($("projectsBg"), "photos/waterfall-jungle.jpg");
     $("projectsGrid").innerHTML = S.projects.map((p, i) => `
-      <button class="glass project reveal" data-project="${i}">
-        <div class="project-top"><span class="pnum">0${i + 1}</span><span class="year">${esc(p.year)}</span></div>
+      <button class="glass project" data-project="${i}">
+        <div class="project-top"><span class="pnum">${String(i + 1).padStart(2, "0")}</span><span class="year">${esc(p.year)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.blurb)}</p>
         <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <span class="more">read more</span>
       </button>`).join("");
+
+    /* ---- projects carousel: arrows, counter, progress line, drag and swipe ---- */
+    (function () {
+      const track = $("projectsGrid"), prev = $("carPrev"), next = $("carNext"), cnt = $("carCount"), bar = $("carBar");
+      const n = S.projects.length, pad = (v) => String(v).padStart(2, "0");
+      const cards = () => [...track.querySelectorAll(".project")];
+      const gap = (c) => c.getBoundingClientRect().left - track.getBoundingClientRect().left;   // how far a card is from the left edge
+      const near = () => {   // index of the card closest to the left edge
+        let best = 0, bd = Infinity;
+        cards().forEach((c, i) => { const d = Math.abs(gap(c)); if (d < bd) { bd = d; best = i; } });
+        return best;
+      };
+      let heading = null;   // the card an arrow click is currently scrolling to (so fast clicks keep stepping one card at a time)
+      const goTo = (i) => {
+        heading = Math.max(0, Math.min(n - 1, i));
+        const c = cards()[heading];
+        if (c) track.scrollTo({ left: track.scrollLeft + gap(c), behavior: "smooth" });
+      };
+      const here = () => (heading !== null ? heading : near());
+      ["wheel", "touchstart", "pointerdown"].forEach((ev) => track.addEventListener(ev, () => { heading = null; }, { passive: true }));
+      const step = () => { const c = cards(); return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 300; };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const atEnd = track.scrollLeft > max - 8;
+        const p = max > 0 ? track.scrollLeft / max : 1;
+        cnt.textContent = `${pad(atEnd ? n : near() + 1)} / ${pad(n)}`;
+        const minFill = Math.max(1 / n, track.clientWidth / track.scrollWidth);
+        bar.style.transform = `scaleX(${(minFill + p * (1 - minFill)).toFixed(3)})`;
+        prev.disabled = track.scrollLeft < 8;
+        next.disabled = atEnd;
+      };
+      track.addEventListener("scroll", () => {
+        if (heading !== null && cards()[heading] && Math.abs(gap(cards()[heading])) < 8) heading = null;   // arrived
+        requestAnimationFrame(update);
+      }, { passive: true });
+      addEventListener("resize", update);
+      prev.addEventListener("click", () => goTo(here() - 1));
+      next.addEventListener("click", () => goTo(here() + 1));
+      track.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+      });
+      // click-and-drag with a mouse (touch already swipes natively)
+      let down = false, startX = 0, startLeft = 0, moved = 0;
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      addEventListener("pointermove", (e) => {
+        if (!down) return;
+        moved = Math.max(moved, Math.abs(e.clientX - startX));
+        if (moved > 5) track.classList.add("dragging");
+        if (track.classList.contains("dragging")) track.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      addEventListener("pointerup", () => {
+        if (!down) return; down = false;
+        if (track.classList.contains("dragging")) {
+          track.classList.remove("dragging");
+          goTo(near());
+        }
+      });
+      // a drag should not count as a click on a card
+      track.addEventListener("click", (e) => { if (moved > 5) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+      update();
+    })();
 
     const E = S.education;
     const year = (d) => esc(d).replace(/ – /g, " — ");
