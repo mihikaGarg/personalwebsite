@@ -656,6 +656,11 @@
     .hero .booth-card::before { background: rgba(214, 160, 168, .75); }
     .hero .doodle { opacity: .5; }
 
+
+    /* watercolor flowers: faint background art behind the sections */
+    .flora { position: absolute; z-index: 1; pointer-events: none; width: clamp(170px, 17vw, 270px); height: auto; opacity: .62; }
+    @media (max-width: 760px) { .flora.hide-sm { display: none; } }
+
     /* ---------- camera roll ---------- */
     .camroll { position: relative; height: 290px; margin: 110px 0 10px; }
     .camera { position: absolute; left: 0; top: 60px; width: 230px; z-index: 3; background: none; border: 0; padding: 0; cursor: pointer;
@@ -853,6 +858,85 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="wc-edge"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter>
   </svg>
+  <!-- loose watercolor flowers (irises, poppies, little blue blooms) used as faint background art -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="wcF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation=".6"/></filter>
+      <radialGradient id="wcCoral"><stop offset="0" stop-color="#f7b9a2"/><stop offset="1" stop-color="#e2705a"/></radialGradient>
+      <radialGradient id="wcPeach"><stop offset="0" stop-color="#fbdcc0"/><stop offset="1" stop-color="#f0a07c"/></radialGradient>
+      <radialGradient id="wcLilac"><stop offset="0" stop-color="#efdff2"/><stop offset="1" stop-color="#b98cc8"/></radialGradient>
+      <radialGradient id="wcBlue"><stop offset="0" stop-color="#cbd9f4"/><stop offset="1" stop-color="#819ed8"/></radialGradient>
+      <radialGradient id="wcPink"><stop offset="0" stop-color="#fbe0e8"/><stop offset="1" stop-color="#e49bb2"/></radialGradient>
+      <linearGradient id="wcLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6cb9e"/><stop offset="1" stop-color="#5b9570"/></linearGradient>
+      <path id="wcLf" d="M0 0 C 12 -16 34 -22 52 -16 C 42 0 20 8 0 0Z" fill="url(#wcLeafG)"/>
+      <g id="wcPoppy">
+        <g fill="#ee8e72" style="fill:var(--pf)">
+          <circle cx="0" cy="-23" r="21"/><circle cx="0" cy="-23" r="21" transform="rotate(72)"/><circle cx="0" cy="-23" r="21" transform="rotate(144)"/>
+          <circle cx="0" cy="-23" r="21" transform="rotate(216)"/><circle cx="0" cy="-23" r="21" transform="rotate(288)"/>
+        </g>
+        <circle r="10" fill="#b8472f" opacity=".5"/><circle r="3.4" fill="#f3c35d"/>
+      </g>
+      <g id="wcIris">
+        <g fill="#b98cc8" style="fill:var(--pf)">
+          <path d="M0 0 C -17 -20 -15 -50 0 -64 C 15 -50 17 -20 0 0Z" transform="rotate(-32)"/>
+          <path d="M0 0 C -17 -20 -15 -50 0 -64 C 15 -50 17 -20 0 0Z" transform="rotate(32)"/>
+          <path d="M0 0 C -18 -22 -16 -56 0 -72 C 16 -56 18 -22 0 0Z"/>
+        </g>
+        <path d="M0 0 C -30 4 -46 22 -40 42 C -20 40 -6 22 0 0Z" fill="#c795d1"/>
+        <path d="M0 0 C 30 4 46 22 40 42 C 20 40 6 22 0 0Z" fill="#b97fc6"/>
+        <ellipse cx="0" cy="14" rx="3.6" ry="9" fill="#f1c566"/>
+      </g>
+      <g id="wcSmall">
+        <g fill="#819ed8" style="fill:var(--pf)">
+          <circle cx="0" cy="-7" r="6"/><circle cx="0" cy="-7" r="6" transform="rotate(72)"/><circle cx="0" cy="-7" r="6" transform="rotate(144)"/>
+          <circle cx="0" cy="-7" r="6" transform="rotate(216)"/><circle cx="0" cy="-7" r="6" transform="rotate(288)"/>
+        </g>
+        <circle r="2.6" fill="#f6e3a0"/>
+      </g>
+      <!-- sprig A: iris, two poppies, little blue and pink blooms -->
+      <g id="wcA" filter="url(#wcF)">
+        <g fill="none" stroke="#6fa27a" stroke-width="3.4" stroke-linecap="round" opacity=".9">
+          <path d="M160 440 C 150 380 120 320 98 178"/><path d="M164 440 C 170 370 190 300 206 128"/><path d="M158 440 C 156 360 152 280 150 86"/>
+          <path d="M162 440 C 200 380 250 330 292 250"/><path d="M156 440 C 120 390 70 350 28 300"/>
+        </g>
+        <g opacity=".95">
+          <use href="#wcLf" transform="translate(150 360) rotate(-40)"/><use href="#wcLf" transform="translate(152 330) rotate(-150) scale(.9)"/>
+          <use href="#wcLf" transform="translate(170 380) rotate(-20) scale(1.1)"/><use href="#wcLf" transform="translate(150 300) rotate(-160)"/>
+          <use href="#wcLf" transform="translate(158 400) rotate(-165) scale(1.1)"/><use href="#wcLf" transform="translate(120 330) rotate(-60) scale(.8)"/>
+          <use href="#wcLf" transform="translate(200 330) rotate(-30) scale(.85)"/><use href="#wcLf" transform="translate(240 340) rotate(-10) scale(.9)"/>
+          <use href="#wcLf" transform="translate(90 360) rotate(-150) scale(.9)"/><use href="#wcLf" transform="translate(60 330) rotate(-170) scale(.8)"/>
+          <use href="#wcLf" transform="translate(152 240) rotate(-35) scale(.7)"/><use href="#wcLf" transform="translate(152 220) rotate(-145) scale(.7)"/>
+          <use href="#wcLf" transform="translate(185 250) rotate(-20) scale(.7)"/>
+        </g>
+        <use href="#wcIris" transform="translate(150 90)" style="--pf:url(#wcLilac)"/>
+        <use href="#wcPoppy" transform="translate(98 172) scale(1.15)" style="--pf:url(#wcCoral)"/>
+        <use href="#wcPoppy" transform="translate(206 126) scale(.95)" style="--pf:url(#wcPeach)"/>
+        <use href="#wcSmall" transform="translate(292 250) scale(1.3)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(262 284) scale(1.1)" style="--pf:url(#wcBlue)"/>
+        <use href="#wcSmall" transform="translate(236 322) scale(1.2)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(28 300) scale(1.3)" style="--pf:url(#wcBlue)"/>
+        <use href="#wcSmall" transform="translate(58 334) scale(1.1)" style="--pf:url(#wcBlue)"/>
+        <use href="#wcSmall" transform="translate(62 262) scale(1.3)" style="--pf:url(#wcPink)"/><use href="#wcSmall" transform="translate(252 206) scale(1.2)" style="--pf:url(#wcPink)"/>
+        <use href="#wcSmall" transform="translate(112 252) scale(1)" style="--pf:url(#wcPink)"/>
+        <ellipse cx="188" cy="58" rx="8" ry="15" fill="url(#wcPink)" transform="rotate(14 188 58)"/>
+      </g>
+      <!-- sprig B: a leaning spray with a poppy on top -->
+      <g id="wcB" filter="url(#wcF)">
+        <g fill="none" stroke="#6fa27a" stroke-width="3.2" stroke-linecap="round" opacity=".9">
+          <path d="M40 380 C 50 300 90 220 150 76"/><path d="M62 380 C 84 330 140 282 190 250"/>
+        </g>
+        <g opacity=".95">
+          <use href="#wcLf" transform="translate(48 330) rotate(-30) scale(1.1)"/><use href="#wcLf" transform="translate(52 300) rotate(-155)"/>
+          <use href="#wcLf" transform="translate(70 262) rotate(-40)"/><use href="#wcLf" transform="translate(84 236) rotate(-150) scale(.9)"/>
+          <use href="#wcLf" transform="translate(106 190) rotate(-45) scale(.85)"/><use href="#wcLf" transform="translate(116 168) rotate(-145) scale(.8)"/>
+          <use href="#wcLf" transform="translate(100 316) rotate(-35) scale(.9)"/><use href="#wcLf" transform="translate(140 286) rotate(-30) scale(.8)"/>
+        </g>
+        <use href="#wcPoppy" transform="translate(150 70) scale(1.05)" style="--pf:url(#wcCoral)"/>
+        <use href="#wcIris" transform="translate(190 246) scale(.62)" style="--pf:url(#wcLilac)"/>
+        <use href="#wcSmall" transform="translate(176 122) scale(1.3)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(118 148) scale(1.2)" style="--pf:url(#wcBlue)"/>
+        <use href="#wcSmall" transform="translate(150 190) scale(1.1)" style="--pf:url(#wcBlue)"/>
+        <use href="#wcSmall" transform="translate(76 232) scale(1.3)" style="--pf:url(#wcPink)"/><use href="#wcSmall" transform="translate(58 300) scale(1.2)" style="--pf:url(#wcPink)"/>
+      </g>
+    </defs>
+  </svg>
 
   <nav id="nav">
     <a class="logo" href="#top">mihika<span style="color:var(--gold)">.</span></a>
@@ -871,6 +955,7 @@
 
 
   <section class="scene" id="about">
+    <svg class="flora hide-sm" viewBox="0 0 320 440" style="right:1%;top:-6px;transform:scaleX(-1) rotate(-4deg)" aria-hidden="true"><use href="#wcA"/></svg>
     <div class="scene-bg" id="aboutBg"></div>
     <div class="inner">
       <div class="heading reveal"><h2>a little <em>about me</em></h2></div>
@@ -884,6 +969,7 @@
   </div>
 
   <section class="scene" id="projects">
+    <svg class="flora hide-sm" viewBox="0 0 220 380" style="right:2%;top:-26px;width:clamp(170px,17vw,260px)" aria-hidden="true"><use href="#wcB"/></svg>
     <div class="scene-bg" id="projectsBg"></div>
     <div class="inner">
       <div class="heading reveal"><h2>recent <em>projects</em></h2></div>
@@ -902,6 +988,7 @@
   </section>
 
   <section class="scene" id="journey">
+    <svg class="flora hide-sm" viewBox="0 0 320 440" style="right:-2%;top:40%;transform:rotate(14deg);opacity:.5" aria-hidden="true"><use href="#wcA"/></svg>
     <div class="wash" style="width:620px;height:520px;right:-180px;top:40px;background:radial-gradient(circle, rgba(150,194,236,.65), transparent 70%)"></div>
     <div class="wash" style="width:420px;height:380px;left:-160px;bottom:10%;background:radial-gradient(circle, rgba(172,206,241,.6), transparent 70%)"></div>
     
@@ -927,6 +1014,7 @@
   </section>
 
   <section class="scene" id="photos">
+    <svg class="flora hide-sm" viewBox="0 0 220 380" style="right:3%;top:-14px;width:clamp(170px,17vw,260px);transform:scaleX(-1)" aria-hidden="true"><use href="#wcB"/></svg>
     <div class="wash" style="width:600px;height:500px;right:-200px;top:0;background:radial-gradient(circle, rgba(172,206,241,.6), transparent 70%)"></div>
     
     <div class="inner">
@@ -959,6 +1047,7 @@
   </section>
 
   <section class="scene contact" id="hi">
+    <svg class="flora hide-sm" viewBox="0 0 320 440" style="left:-1%;bottom:-20px;transform:rotate(-8deg);width:clamp(180px,20vw,300px)" aria-hidden="true"><use href="#wcA"/></svg>
     
     <div class="scene-bg" id="contactBg"></div>
     <div class="inner contact-split">
@@ -1031,7 +1120,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261123j"></script>
+  <script src="content.js?v=20261123n"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
@@ -1061,49 +1150,7 @@
       const card = (ids, cls, sig) => `<div class="booth-card ${cls}">${ids.map((i) => `<img src="${heroPhotos[i].src}" alt="photo" data-hero="${i}">`).join("")}<span class="sig">${sig}</span></div>`;
       hero.classList.add("v2");
       hero.innerHTML = `<div class="hero-sky" aria-hidden="true"></div><svg class="hero-scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="hsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e2c0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e2c0" stop-opacity="0"/></radialGradient>
-            <filter id="hsBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-            <!-- freckles on a lily petal -->
-            <g id="hsSp"><circle cx="-5" cy="-22" r="2.1"/><circle cx="5" cy="-29" r="2.3"/><circle cx="-4" cy="-37" r="2"/><circle cx="6" cy="-45" r="1.8"/><circle cx="-1" cy="-17" r="1.7"/></g>
-            <!-- one lily flower; colors come from --pa (petal), --pb (back petal), --pc (center streak), --ps (freckles) -->
-            <g id="hsLily">
-              <g fill="var(--pb)">
-                <path d="M0 0 C -17 -12 -21 -42 0 -66 C 21 -42 17 -12 0 0Z" transform="rotate(60)"/>
-                <path d="M0 0 C -17 -12 -21 -42 0 -66 C 21 -42 17 -12 0 0Z" transform="rotate(180)"/>
-                <path d="M0 0 C -17 -12 -21 -42 0 -66 C 21 -42 17 -12 0 0Z" transform="rotate(300)"/>
-              </g>
-              <g fill="var(--pa)">
-                <path d="M0 0 C -18 -12 -22 -44 0 -68 C 22 -44 18 -12 0 0Z"/>
-                <path d="M0 0 C -18 -12 -22 -44 0 -68 C 22 -44 18 -12 0 0Z" transform="rotate(120)"/>
-                <path d="M0 0 C -18 -12 -22 -44 0 -68 C 22 -44 18 -12 0 0Z" transform="rotate(240)"/>
-              </g>
-              <g fill="var(--pc)" opacity=".8">
-                <path d="M0 -6 C -4 -18 -4 -36 0 -54 C 4 -36 4 -18 0 -6Z"/>
-                <path d="M0 -6 C -4 -18 -4 -36 0 -54 C 4 -36 4 -18 0 -6Z" transform="rotate(120)"/>
-                <path d="M0 -6 C -4 -18 -4 -36 0 -54 C 4 -36 4 -18 0 -6Z" transform="rotate(240)"/>
-              </g>
-              <g fill="var(--ps)"><use href="#hsSp"/><use href="#hsSp" transform="rotate(120)"/><use href="#hsSp" transform="rotate(240)"/></g>
-              <g fill="#9a8a3e"><rect x="-1.3" y="-33" width="2.6" height="31" rx="1.3" transform="rotate(-26)"/><rect x="-1.3" y="-33" width="2.6" height="31" rx="1.3" transform="rotate(-8)"/><rect x="-1.3" y="-33" width="2.6" height="31" rx="1.3" transform="rotate(12)"/><rect x="-1.3" y="-33" width="2.6" height="31" rx="1.3" transform="rotate(30)"/></g>
-              <g fill="#a9452a"><ellipse cx="0" cy="-35" rx="3.2" ry="5.4" transform="rotate(-26)"/><ellipse cx="0" cy="-35" rx="3.2" ry="5.4" transform="rotate(-8)"/><ellipse cx="0" cy="-35" rx="3.2" ry="5.4" transform="rotate(12)"/><ellipse cx="0" cy="-35" rx="3.2" ry="5.4" transform="rotate(30)"/></g>
-              <circle r="5" fill="#d8d27a"/>
-            </g>
-            <!-- a bouquet planted in the sand, base at 0,0 -->
-            <g id="hsBouquet">
-              <g fill="none" stroke="#7b8845" stroke-width="5.5" stroke-linecap="round">
-                <path d="M0 0 C -4 -60 -10 -112 -12 -176"/><path d="M5 0 C 20 -48 36 -88 58 -138"/><path d="M-3 0 C -32 -40 -54 -70 -64 -114"/><path d="M8 0 C 40 -20 70 -42 90 -72" stroke-width="4.5"/>
-              </g>
-              <path d="M-2 -24 C -34 -48 -74 -56 -104 -46 C -82 -22 -38 -8 -2 -24Z" fill="#8a9850"/>
-              <path d="M4 -34 C 36 -62 78 -70 108 -58 C 86 -30 40 -16 4 -34Z" fill="#6f7d3a"/>
-              <path d="M-6 -78 C -30 -98 -60 -102 -82 -94 C -64 -72 -30 -64 -6 -78Z" fill="#7b8845"/>
-              <path d="M16 -66 C 38 -86 66 -90 88 -82 C 70 -60 40 -54 16 -66Z" fill="#8a9850"/>
-              <path d="M-64 -114 C -73 -122 -73 -146 -64 -156 C -55 -146 -55 -122 -64 -114Z" fill="#e98aac"/>
-              <path d="M-64 -114 C -69 -112 -70 -108 -64 -104 C -58 -108 -59 -112 -64 -114Z" fill="#7b8845"/>
-              <use href="#hsLily" transform="translate(-12 -178) scale(.95) rotate(-8)" style="--pa:#e98aac;--pb:#f5b9ce;--pc:#cf5686;--ps:#9c3360"/>
-              <use href="#hsLily" transform="translate(58 -140) scale(.76) rotate(16)" style="--pa:#fcf5ee;--pb:#efe2d8;--pc:#e6d7c9;--ps:#c9a68f"/>
-              <g transform="translate(90 -74)"><circle r="17" fill="#f2ad94"/><circle cx="-9" cy="-4" r="13" fill="#f6c2ac"/><circle cx="9" cy="-3" r="12" fill="#f4b69e"/><circle cx="0" cy="5" r="11" fill="#f8cdb9"/><circle r="5" fill="#6b6a2d"/></g>
-            </g>
-          </defs>
+          <defs><radialGradient id="hsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e2c0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e2c0" stop-opacity="0"/></radialGradient><filter id="hsBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
           <!-- sun and glow -->
           <ellipse cx="800" cy="170" rx="330" ry="120" fill="url(#hsGlow)"/>
           <circle cx="800" cy="170" r="118" fill="#f3d9b6" opacity=".55"/>
@@ -1118,37 +1165,39 @@
           <rect x="0" y="192" width="1600" height="32" fill="#a9bad8"/>
           <rect x="0" y="224" width="1600" height="40" fill="#97abcf"/>
           <rect x="0" y="264" width="1600" height="74" fill="#8499c1"/>
-          <!-- the sun's reflection, soft instead of lines -->
+          
+          
           <ellipse cx="800" cy="214" rx="92" ry="44" fill="#f4dbb7" opacity=".6" filter="url(#hsBlur)"/>
-          <!-- sailboat: flat shapes -->
-          <g transform="translate(905 200)">
+          <!-- sailboat -->
+          <g transform="translate(905 200)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
             <path d="M-6 -50 L-6 36 L-38 36 Z" fill="#fff9f1"/>
             <path d="M4 -58 L4 36 L50 36 Z" fill="#f2b8c0"/>
-            <path d="M-40 40 H40 L28 58 H-28 Z" fill="#8b93b3"/>
-            <ellipse cx="2" cy="70" rx="30" ry="5" fill="#7f94bc" opacity=".6"/>
+            <path d="M-40 40 H40 L28 58 H-28 Z" fill="#fffaf3"/>
+            <path d="M-1 -62 V40" fill="none"/>
+            <path d="M-1 -64 L15 -58 L-1 -52 Z" fill="#3b4460"/>
+            <path d="M-26 68h52M-14 77h28" stroke="#3b4460" stroke-opacity=".28" stroke-width="3" fill="none"/>
           </g>
+          
           <!-- sand -->
           <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332 L1600 420 L0 420 Z" fill="#ebd3b3"/>
-          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332 L1600 358 C 1500 352, 1300 360, 1100 340 S 420 372, 0 356 Z" fill="#f4e6d1"/>
-          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/>
-          <g fill="#cfae8a" opacity=".5"><circle cx="150" cy="392" r="2.5"/><circle cx="560" cy="402" r="2"/><circle cx="830" cy="392" r="2.5"/><circle cx="960" cy="406" r="2"/><circle cx="1120" cy="392" r="2.5"/><circle cx="1260" cy="404" r="2"/></g>
-          <!-- lilies planted in the sand -->
-          <use href="#hsBouquet" transform="translate(440 392) scale(1.3)"/>
-          <use href="#hsBouquet" transform="translate(1500 394) scale(-1.15 1.15)"/>
-          <!-- your dog, sitting on the sand and looking out at the water: flat shapes -->
-          <g transform="translate(690 298)">
-            <ellipse cx="46" cy="94" rx="40" ry="5" fill="#8a6f55" opacity=".2"/>
-            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke="#fffaf5" stroke-width="7" stroke-linecap="round"/>
-            <path d="M16 92 C 8 68, 22 40, 46 36 C 62 34, 72 46, 72 64 L72 92 Z" fill="#fffaf5"/>
-            <path d="M16 92 C 14 80, 18 70, 26 64 L40 92 Z" fill="#efe3d6"/>
-            <rect x="60" y="62" width="10" height="30" rx="5" fill="#fffaf5"/>
-            <path d="M62 22 C 50 24, 46 40, 52 50 C 60 48, 64 36, 62 24 Z" fill="#e1bf8f"/>
-            <circle cx="66" cy="32" r="18" fill="#fffaf5"/>
-            <path d="M84 16 C 96 20, 98 36, 90 46 C 82 42, 80 28, 82 18 Z" fill="#e1bf8f"/>
-            <circle cx="72" cy="31" r="3.2" fill="#3b4460"/><circle cx="73.2" cy="29.8" r="1" fill="#fff"/>
-            <ellipse cx="82" cy="39" rx="9" ry="7" fill="#fffaf5"/>
-            <ellipse cx="88" cy="36" rx="3.4" ry="2.6" fill="#3b4460"/>
-            <ellipse cx="62" cy="40" rx="4" ry="2.4" fill="#f7a9bb" opacity=".6"/>
+          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+          <path d="M0 348 C 200 330, 420 362, 640 346 S 1100 326, 1300 350 S 1500 340, 1600 346" fill="none" stroke="#f5e6d1" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+          <g fill="#cfae8a" opacity=".55"><circle cx="150" cy="384" r="2.5"/><circle cx="260" cy="398" r="2"/><circle cx="410" cy="380" r="2.5"/><circle cx="520" cy="402" r="2"/><circle cx="830" cy="388" r="2.5"/><circle cx="960" cy="404" r="2"/><circle cx="1120" cy="384" r="2.5"/><circle cx="1260" cy="400" r="2"/><circle cx="1420" cy="386" r="2.5"/></g>
+          <!-- your dog, sitting on the sand and looking out at the water -->
+          <g transform="translate(690 298)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="46" cy="94" rx="40" ry="5" fill="#3b4460" stroke="none" opacity=".16"/>
+            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke-width="9"/>
+            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke="#fff" stroke-width="5.4"/>
+            <path d="M16 92 C 8 68, 22 40, 46 36 C 62 34, 72 46, 72 64 L72 92 Z" fill="#fff"/>
+            <rect x="60" y="62" width="10" height="30" rx="5" fill="#fff"/>
+            <path d="M62 22 C 50 24, 46 40, 52 50 C 60 48, 64 36, 62 24 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
+            <circle cx="66" cy="32" r="18" fill="#fff"/>
+            <path d="M84 16 C 96 20, 98 36, 90 46 C 82 42, 80 28, 82 18 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
+            <circle cx="72" cy="31" r="3.2" fill="#3b4460" stroke="none"/><circle cx="73.2" cy="29.8" r="1" fill="#fff" stroke="none"/>
+            <ellipse cx="82" cy="39" rx="9" ry="7" fill="#fff"/>
+            <ellipse cx="88" cy="36" rx="3.4" ry="2.6" fill="#3b4460" stroke="none"/>
+            <path d="M84 42 q3 3 6 0" fill="none" stroke-width="1.8"/>
+            <ellipse cx="62" cy="40" rx="4" ry="2.4" fill="#f7a9bb" opacity=".6" stroke="none"/>
           </g>
         </svg><div class="strip-grid">
         ${textBlock("", S.heroLine)}
