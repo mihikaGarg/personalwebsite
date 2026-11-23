@@ -769,9 +769,12 @@
     .xp:hover .xp-row:hover { background: rgba(255, 255, 255, .9); }
 
     /* projects: each card gets its own watercolor wash */
-    .project:nth-child(3n+1) { background: radial-gradient(110% 80% at 15% 0%, rgba(249,200,212, .55), transparent 65%), var(--paper); }
-    .project:nth-child(3n+2) { background: radial-gradient(110% 80% at 85% 0%, rgba(245,170,188, .5), transparent 65%), var(--paper); }
-    .project:nth-child(3n+3) { background: radial-gradient(110% 80% at 50% 0%, rgba(150,194,236, .55), transparent 65%), var(--paper); }
+    /* project cards: frosted glass, no gradients, so they sit in the misty photo behind them */
+    .project, .project:nth-child(n) { background: rgba(255, 255, 255, .5); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1);
+      border: 1px solid rgba(255, 255, 255, .85); border-radius: 18px; box-shadow: 0 14px 40px rgba(70, 90, 140, .16); }
+    .project:hover, .project:focus-visible { background: rgba(255, 255, 255, .64); }
+    .project .tag { background: rgba(255, 255, 255, .45); border-color: rgba(59, 68, 96, .3); }
+    .project .pnum, .project .year { color: rgba(59, 68, 96, .6); }
     .project:nth-child(n) .more { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
     /* hobby cards and photos: paper mats with a thin ink edge */
@@ -987,7 +990,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261122f"></script>
+  <script src="content.js?v=20261122g"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
