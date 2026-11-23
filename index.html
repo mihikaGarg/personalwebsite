@@ -619,6 +619,25 @@
     }
 
 
+
+    /* ---------- intro cover: a soft painted sunset behind the photo strip ---------- */
+    .hero-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(70% 34% at 50% 100%, rgba(255, 222, 160, .95), rgba(255, 222, 160, 0) 72%),
+        radial-gradient(100% 42% at 50% 96%, rgba(247, 170, 168, .72), rgba(247, 170, 168, 0) 74%),
+        radial-gradient(60% 40% at 10% 22%, rgba(206, 190, 238, .6), transparent 70%),
+        radial-gradient(60% 36% at 88% 18%, rgba(160, 200, 240, .72), transparent 70%),
+        radial-gradient(50% 30% at 62% 46%, rgba(252, 214, 214, .55), transparent 70%),
+        linear-gradient(180deg, #e2edfa 0%, #ece6f6 34%, #f9e2e8 64%, #fde3cf 100%);
+      -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+    .hero-sky .sun { position: absolute; left: 46%; bottom: 7%; width: clamp(150px, 20vw, 280px); aspect-ratio: 1; margin-left: calc(clamp(150px, 20vw, 280px) / -2); border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #fff2c8 0%, #ffe2a0 40%, rgba(255, 214, 150, .0) 70%); filter: blur(2px); opacity: .9; }
+    /* horizontal brush strokes, like the water in the painting */
+    .hero-sky .swash { position: absolute; left: -5%; right: -5%; border-radius: 50%; filter: blur(3px); }
+    .hero-sky .s1 { bottom: 14%; height: 7px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75) 25%, rgba(255, 238, 200, .9) 55%, transparent); }
+    .hero-sky .s2 { bottom: 9%; height: 10px; background: linear-gradient(90deg, transparent 8%, rgba(247, 176, 170, .7) 35%, rgba(255, 255, 255, .6) 70%, transparent); }
+    .hero-sky .s3 { bottom: 4%; height: 12px; background: linear-gradient(90deg, transparent 20%, rgba(255, 220, 170, .85) 50%, rgba(214, 196, 240, .7) 78%, transparent); }
+
     /* ---------- camera roll ---------- */
     .camroll { position: relative; height: 290px; margin: 110px 0 10px; }
     .camera { position: absolute; left: 0; top: 60px; width: 230px; z-index: 3; background: none; border: 0; padding: 0; cursor: pointer;
@@ -994,7 +1013,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261122h"></script>
+  <script src="content.js?v=20261122i"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
@@ -1023,12 +1042,12 @@
       const back = ["me-beach-sunset.jpg", "concert.jpg", "friend-brunch.jpg"].map((f) => ph(f, ""));
       const card = (ids, cls, sig) => `<div class="booth-card ${cls}">${ids.map((i) => `<img src="${heroPhotos[i].src}" alt="photo" data-hero="${i}">`).join("")}<span class="sig">${sig}</span></div>`;
       hero.classList.add("v2");
-      hero.innerHTML = `<div class="strip-grid">
+      hero.innerHTML = `<div class="hero-sky" aria-hidden="true"><i class="sun"></i><i class="swash s1"></i><i class="swash s2"></i><i class="swash s3"></i></div><div class="strip-grid">
         ${textBlock("", S.heroLine)}
         <div class="booth">${card(back, "back", "")}${card(front, "", "")}
         </div></div>
-        <div class="wash" style="width:520px;height:420px;left:-140px;top:8%;background:radial-gradient(circle, rgba(249,200,212,.75), transparent 70%)"></div>
-        <div class="wash" style="width:460px;height:400px;right:-120px;bottom:-60px;background:radial-gradient(circle, rgba(245,170,188,.6), transparent 70%)"></div>
+        <div class="wash" style="width:520px;height:420px;left:-140px;top:34%;background:radial-gradient(circle, rgba(255,214,150,.75), transparent 70%)"></div>
+        <div class="wash" style="width:460px;height:400px;right:-120px;bottom:-80px;background:radial-gradient(circle, rgba(247,165,160,.7), transparent 70%)"></div>
         <div class="wash" style="width:380px;height:320px;right:22%;top:-80px;background:radial-gradient(circle, rgba(150,194,236,.6), transparent 70%)"></div>
         <svg class="doodle bob hide-sm" style="right:7%;top:15%;width:92px" viewBox="0 0 100 100" aria-hidden="true"><circle class="fill-butter" cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="20"/><path d="M50 14v-9M50 95v-9M14 50H5M95 50h-9M24 24l-6-6M82 82l-6-6M24 76l-6 6M82 18l-6 6"/></svg><svg class="doodle hide-sm" style="left:42%;top:16%;width:120px" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 26c6-8 12-8 16 0 4-8 10-8 16 0"/><path d="M58 14c4-6 9-6 12 0 3-6 8-6 12 0"/><path d="M88 34c3-4 7-4 9 0 2-4 6-4 9 0"/></svg>`;
     }
