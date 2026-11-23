@@ -640,6 +640,15 @@
     .hero-sky .s1 { bottom: 14%; height: 6px; background: linear-gradient(90deg, transparent, rgba(255, 244, 228, .55) 25%, rgba(246, 222, 186, .7) 55%, transparent); }
     .hero-sky .s2 { bottom: 9%; height: 9px; background: linear-gradient(90deg, transparent 8%, rgba(214, 150, 152, .5) 35%, rgba(244, 226, 214, .45) 70%, transparent); }
     .hero-sky .s3 { bottom: 4%; height: 11px; background: linear-gradient(90deg, transparent 20%, rgba(236, 200, 160, .6) 50%, rgba(168, 156, 200, .5) 78%, transparent); }
+    /* illustrated seaside: flat shapes with thin navy lines, along the bottom of the cover */
+    .hero-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; z-index: 0; pointer-events: none; }
+    .hero .wash { display: none; }
+    @media (max-width: 760px) {
+      /* phones: the scene gets its own strip under the photos, so nothing hides it */
+      .hero { padding-top: 84px; padding-bottom: 140px; }
+      .hero .strip-grid { gap: 26px; }
+      .hero-scene { height: 168px; }
+    }
     /* the rest of the cover, toned down to match */
     .hero .wash { opacity: .4; }
     .hero h1 em { color: #a8606c; }
@@ -1022,7 +1031,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261123b"></script>
+  <script src="content.js?v=20261123g"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
@@ -1051,14 +1060,74 @@
       const back = ["me-beach-sunset.jpg", "concert.jpg", "friend-brunch.jpg"].map((f) => ph(f, ""));
       const card = (ids, cls, sig) => `<div class="booth-card ${cls}">${ids.map((i) => `<img src="${heroPhotos[i].src}" alt="photo" data-hero="${i}">`).join("")}<span class="sig">${sig}</span></div>`;
       hero.classList.add("v2");
-      hero.innerHTML = `<div class="hero-sky" aria-hidden="true"><i class="sun"></i><i class="swash s1"></i><i class="swash s2"></i><i class="swash s3"></i></div><div class="strip-grid">
+      hero.innerHTML = `<div class="hero-sky" aria-hidden="true"></div><svg class="hero-scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs><radialGradient id="hsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e2c0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e2c0" stop-opacity="0"/></radialGradient></defs>
+          <!-- sun and glow -->
+          <ellipse cx="800" cy="170" rx="330" ry="120" fill="url(#hsGlow)"/>
+          <circle cx="800" cy="170" r="118" fill="#f3d9b6" opacity=".55"/>
+          <circle cx="800" cy="170" r="92" fill="#f1d3ab"/>
+          <!-- far hills -->
+          <path d="M300 170 C 380 148, 470 148, 570 170 Z" fill="#c4c1de"/>
+          <path d="M1180 170 C 1240 140, 1320 138, 1390 150 C 1450 142, 1520 150, 1600 170 Z" fill="#b9b7d8"/>
+          <path d="M0 170 L0 126 C 60 108, 112 120, 172 102 C 242 82, 302 118, 364 112 C 424 106, 474 140, 548 170 Z" fill="#a9a8cf"/>
+          <!-- water -->
+          <rect x="0" y="168" width="1600" height="170" fill="#9db0d2"/>
+          <rect x="0" y="168" width="1600" height="24" fill="#b6c5df"/>
+          <rect x="0" y="192" width="1600" height="32" fill="#a9bad8"/>
+          <rect x="0" y="224" width="1600" height="40" fill="#97abcf"/>
+          <rect x="0" y="264" width="1600" height="74" fill="#8499c1"/>
+          <!-- sun path on the water -->
+          <g stroke="#f4dbb7" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M725 182h150"/><path d="M744 197h112"/><path d="M762 212h76"/><path d="M776 228h48"/><path d="M788 246h24"/>
+          </g>
+          <!-- little waves -->
+          <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6">
+            <path d="M120 214q14-8 28 0t28 0"/><path d="M360 238q14-8 28 0t28 0"/><path d="M1140 220q14-8 28 0t28 0"/>
+            <path d="M1330 246q14-8 28 0t28 0"/><path d="M230 276q14-8 28 0t28 0"/><path d="M520 262q14-8 28 0t28 0"/>
+            <path d="M1010 290q14-8 28 0t28 0"/><path d="M1460 292q14-8 28 0t28 0"/><path d="M640 300q14-8 28 0t28 0"/>
+          </g>
+          <!-- sailboat -->
+          <g transform="translate(905 200)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-6 -50 L-6 36 L-38 36 Z" fill="#fff9f1"/>
+            <path d="M4 -58 L4 36 L50 36 Z" fill="#f2b8c0"/>
+            <path d="M-40 40 H40 L28 58 H-28 Z" fill="#fffaf3"/>
+            <path d="M-1 -62 V40" fill="none"/>
+            <path d="M-1 -64 L15 -58 L-1 -52 Z" fill="#3b4460"/>
+            <path d="M-26 68h52M-14 77h28" stroke="#3b4460" stroke-opacity=".28" stroke-width="3" fill="none"/>
+          </g>
+          <!-- birds -->
+          <g stroke="#3b4460" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M420 70q9-11 18 0q9-11 18 0"/><path d="M478 48q7-9 14 0q7-9 14 0"/><path d="M1010 70q8-10 16 0q8-10 16 0"/>
+          </g>
+          <!-- sand -->
+          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332 L1600 420 L0 420 Z" fill="#ebd3b3"/>
+          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+          <path d="M0 348 C 200 330, 420 362, 640 346 S 1100 326, 1300 350 S 1500 340, 1600 346" fill="none" stroke="#f5e6d1" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+          <g fill="#cfae8a" opacity=".55"><circle cx="150" cy="384" r="2.5"/><circle cx="260" cy="398" r="2"/><circle cx="410" cy="380" r="2.5"/><circle cx="520" cy="402" r="2"/><circle cx="830" cy="388" r="2.5"/><circle cx="960" cy="404" r="2"/><circle cx="1120" cy="384" r="2.5"/><circle cx="1260" cy="400" r="2"/><circle cx="1420" cy="386" r="2.5"/></g>
+          <!-- your dog, sitting on the sand and looking out at the water -->
+          <g transform="translate(690 298)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="46" cy="94" rx="40" ry="5" fill="#3b4460" stroke="none" opacity=".16"/>
+            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke-width="9"/>
+            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke="#fff" stroke-width="5.4"/>
+            <path d="M16 92 C 8 68, 22 40, 46 36 C 62 34, 72 46, 72 64 L72 92 Z" fill="#fff"/>
+            <rect x="60" y="62" width="10" height="30" rx="5" fill="#fff"/>
+            <path d="M62 22 C 50 24, 46 40, 52 50 C 60 48, 64 36, 62 24 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
+            <circle cx="66" cy="32" r="18" fill="#fff"/>
+            <path d="M84 16 C 96 20, 98 36, 90 46 C 82 42, 80 28, 82 18 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
+            <circle cx="72" cy="31" r="3.2" fill="#3b4460" stroke="none"/><circle cx="73.2" cy="29.8" r="1" fill="#fff" stroke="none"/>
+            <ellipse cx="82" cy="39" rx="9" ry="7" fill="#fff"/>
+            <ellipse cx="88" cy="36" rx="3.4" ry="2.6" fill="#3b4460" stroke="none"/>
+            <path d="M84 42 q3 3 6 0" fill="none" stroke-width="1.8"/>
+            <ellipse cx="62" cy="40" rx="4" ry="2.4" fill="#f7a9bb" opacity=".6" stroke="none"/>
+          </g>
+        </svg><div class="strip-grid">
         ${textBlock("", S.heroLine)}
         <div class="booth">${card(back, "back", "")}${card(front, "", "")}
         </div></div>
         <div class="wash" style="width:520px;height:420px;left:-140px;top:34%;background:radial-gradient(circle, rgba(255,214,150,.75), transparent 70%)"></div>
         <div class="wash" style="width:460px;height:400px;right:-120px;bottom:-80px;background:radial-gradient(circle, rgba(247,165,160,.7), transparent 70%)"></div>
         <div class="wash" style="width:380px;height:320px;right:22%;top:-80px;background:radial-gradient(circle, rgba(150,194,236,.6), transparent 70%)"></div>
-        <svg class="doodle bob hide-sm" style="right:7%;top:15%;width:92px" viewBox="0 0 100 100" aria-hidden="true"><circle class="fill-butter" cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="20"/><path d="M50 14v-9M50 95v-9M14 50H5M95 50h-9M24 24l-6-6M82 82l-6-6M24 76l-6 6M82 18l-6 6"/></svg><svg class="doodle hide-sm" style="left:42%;top:16%;width:120px" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 26c6-8 12-8 16 0 4-8 10-8 16 0"/><path d="M58 14c4-6 9-6 12 0 3-6 8-6 12 0"/><path d="M88 34c3-4 7-4 9 0 2-4 6-4 9 0"/></svg>`;
+        <svg class="doodle hide-sm" style="left:42%;top:16%;width:120px" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 26c6-8 12-8 16 0 4-8 10-8 16 0"/><path d="M58 14c4-6 9-6 12 0 3-6 8-6 12 0"/><path d="M88 34c3-4 7-4 9 0 2-4 6-4 9 0"/></svg>`;
     }
     hero.addEventListener("click", (e) => {
       const t = e.target.closest("[data-hero]");
