@@ -178,7 +178,7 @@ window.SITE = {
       emoji: "🛝", title: "SafePlaceScan", year: "2025",
       blurb: "Computer vision that spots hazards near playgrounds, fully offline.",
       tags: ["Python", "TensorFlow", "Jetson Nano"],
-      link: "",
+      link: "https://github.com/mihikaGarg/SafePlaceScan",
       details: [
         "3rd place at the SJSU Cybersecurity & AI Hackathon.",
         "Merged 4 public datasets into one labeled training set and trained a TensorFlow/Keras model to detect potholes, trash, graffiti, and encampments.",
