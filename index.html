@@ -642,15 +642,7 @@
     .hero-sky .s3 { bottom: 4%; height: 11px; background: linear-gradient(90deg, transparent 20%, rgba(236, 200, 160, .6) 50%, rgba(168, 156, 200, .5) 78%, transparent); }
     /* illustrated seaside: flat shapes with thin navy lines, along the bottom of the cover */
     .hero-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; z-index: 0; pointer-events: none; }
-    .hero .wash { display: none; }
-    @media (max-width: 760px) {
-      /* phones: the scene gets its own strip under the photos, so nothing hides it */
-      .hero { padding-top: 84px; padding-bottom: 140px; }
-      .hero .strip-grid { gap: 26px; }
-      .hero-scene { height: 168px; }
-    }
     /* the rest of the cover, toned down to match */
-    .hero .wash { opacity: .4; }
     .hero h1 em { color: #a8606c; }
     .hero .walk-cta { background: #e3b0b6; color: var(--ink); }
     .hero .booth-card::before { background: rgba(214, 160, 168, .75); }
@@ -658,8 +650,16 @@
 
 
     /* watercolor flowers: faint background art behind the sections */
-    .flora { position: absolute; z-index: 1; pointer-events: none; width: clamp(170px, 17vw, 270px); height: auto; opacity: .62; }
+    .flora { position: absolute; z-index: 1; pointer-events: none; width: clamp(200px, 22vw, 340px); height: auto; opacity: .1; }
     @media (max-width: 760px) { .flora.hide-sm { display: none; } }
+
+
+    /* very faint lilies behind the intro cover */
+    .hero-lilies { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .hero-lilies .hl { position: absolute; height: auto; opacity: .11; }
+    .hero-lilies .hl1 { left: -3%; bottom: -14%; width: clamp(280px, 30vw, 460px); transform: rotate(-6deg); }
+    .hero-lilies .hl2 { right: 20%; top: -10%; width: clamp(240px, 26vw, 400px); transform: rotate(10deg) scaleX(-1); opacity: .08; }
+    @media (max-width: 760px) { .hero-lilies .hl1 { left: -18%; bottom: -4%; width: 300px; } .hero-lilies .hl2 { right: -12%; top: 0; width: 240px; } }
 
     /* ---------- camera roll ---------- */
     .camroll { position: relative; height: 290px; margin: 110px 0 10px; }
@@ -858,82 +858,48 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="wc-edge"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter>
   </svg>
-  <!-- loose watercolor flowers (irises, poppies, little blue blooms) used as faint background art -->
+  <!-- watercolor pink stargazer lilies (very faint background art) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <filter id="wcF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation=".6"/></filter>
-      <radialGradient id="wcCoral"><stop offset="0" stop-color="#f7b9a2"/><stop offset="1" stop-color="#e2705a"/></radialGradient>
-      <radialGradient id="wcPeach"><stop offset="0" stop-color="#fbdcc0"/><stop offset="1" stop-color="#f0a07c"/></radialGradient>
-      <radialGradient id="wcLilac"><stop offset="0" stop-color="#efdff2"/><stop offset="1" stop-color="#b98cc8"/></radialGradient>
-      <radialGradient id="wcBlue"><stop offset="0" stop-color="#cbd9f4"/><stop offset="1" stop-color="#819ed8"/></radialGradient>
-      <radialGradient id="wcPink"><stop offset="0" stop-color="#fbe0e8"/><stop offset="1" stop-color="#e49bb2"/></radialGradient>
-      <linearGradient id="wcLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6cb9e"/><stop offset="1" stop-color="#5b9570"/></linearGradient>
-      <path id="wcLf" d="M0 0 C 12 -16 34 -22 52 -16 C 42 0 20 8 0 0Z" fill="url(#wcLeafG)"/>
-      <g id="wcPoppy">
-        <g fill="#ee8e72" style="fill:var(--pf)">
-          <circle cx="0" cy="-23" r="21"/><circle cx="0" cy="-23" r="21" transform="rotate(72)"/><circle cx="0" cy="-23" r="21" transform="rotate(144)"/>
-          <circle cx="0" cy="-23" r="21" transform="rotate(216)"/><circle cx="0" cy="-23" r="21" transform="rotate(288)"/>
+      <filter id="wcF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feGaussianBlur stdDeviation=".7"/></filter>
+      <linearGradient id="wcPetal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f8dcc2"/><stop offset=".4" stop-color="#eba3ae"/><stop offset="1" stop-color="#d4587a"/></linearGradient>
+      <linearGradient id="wcPetalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f6d3b8"/><stop offset=".5" stop-color="#e48ea3"/><stop offset="1" stop-color="#c24a6d"/></linearGradient>
+      <linearGradient id="wcLeaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4f7d3f"/><stop offset="1" stop-color="#8fae6c"/></linearGradient>
+      <path id="wcPt" d="M0 0 C -28 -18 -38 -60 -9 -96 C -5 -102 5 -102 9 -96 C 38 -60 28 -18 0 0Z"/>
+      <g id="wcFreckles"><circle cx="-6" cy="-24" r="1.8"/><circle cx="6" cy="-30" r="2.1"/><circle cx="-3" cy="-38" r="1.7"/><circle cx="8" cy="-46" r="1.5"/><circle cx="-8" cy="-48" r="1.6"/><circle cx="2" cy="-58" r="1.4"/><circle cx="-2" cy="-20" r="1.5"/></g>
+      <g id="wcLily">
+        <g fill="url(#wcPetalB)" opacity=".92">
+          <use href="#wcPt" transform="rotate(60) scale(.94)"/><use href="#wcPt" transform="rotate(180) scale(.94)"/><use href="#wcPt" transform="rotate(300) scale(.94)"/>
         </g>
-        <circle r="10" fill="#b8472f" opacity=".5"/><circle r="3.4" fill="#f3c35d"/>
-      </g>
-      <g id="wcIris">
-        <g fill="#b98cc8" style="fill:var(--pf)">
-          <path d="M0 0 C -17 -20 -15 -50 0 -64 C 15 -50 17 -20 0 0Z" transform="rotate(-32)"/>
-          <path d="M0 0 C -17 -20 -15 -50 0 -64 C 15 -50 17 -20 0 0Z" transform="rotate(32)"/>
-          <path d="M0 0 C -18 -22 -16 -56 0 -72 C 16 -56 18 -22 0 0Z"/>
+        <g fill="url(#wcPetal)">
+          <use href="#wcPt"/><use href="#wcPt" transform="rotate(120)"/><use href="#wcPt" transform="rotate(240)"/>
         </g>
-        <path d="M0 0 C -30 4 -46 22 -40 42 C -20 40 -6 22 0 0Z" fill="#c795d1"/>
-        <path d="M0 0 C 30 4 46 22 40 42 C 20 40 6 22 0 0Z" fill="#b97fc6"/>
-        <ellipse cx="0" cy="14" rx="3.6" ry="9" fill="#f1c566"/>
-      </g>
-      <g id="wcSmall">
-        <g fill="#819ed8" style="fill:var(--pf)">
-          <circle cx="0" cy="-7" r="6"/><circle cx="0" cy="-7" r="6" transform="rotate(72)"/><circle cx="0" cy="-7" r="6" transform="rotate(144)"/>
-          <circle cx="0" cy="-7" r="6" transform="rotate(216)"/><circle cx="0" cy="-7" r="6" transform="rotate(288)"/>
+        <g fill="#fbe6cf" opacity=".5">
+          <path d="M0 -8 C -7 -30 -6 -56 0 -80 C 6 -56 7 -30 0 -8Z"/><path d="M0 -8 C -7 -30 -6 -56 0 -80 C 6 -56 7 -30 0 -8Z" transform="rotate(120)"/><path d="M0 -8 C -7 -30 -6 -56 0 -80 C 6 -56 7 -30 0 -8Z" transform="rotate(240)"/>
         </g>
-        <circle r="2.6" fill="#f6e3a0"/>
+        <g fill="#8c2243"><use href="#wcFreckles"/><use href="#wcFreckles" transform="rotate(120)"/><use href="#wcFreckles" transform="rotate(240)"/><use href="#wcFreckles" transform="rotate(60) scale(.8)"/><use href="#wcFreckles" transform="rotate(180) scale(.8)"/></g>
+        <g stroke="#c8a458" stroke-width="1.5" stroke-linecap="round" fill="none">
+          <path d="M0 0 L-12 -40"/><path d="M0 0 L-4 -46"/><path d="M0 0 L8 -44"/><path d="M0 0 L16 -36"/><path d="M0 0 L22 -22"/><path d="M0 0 L-20 -28"/>
+        </g>
+        <g fill="#7a2a30"><ellipse cx="-12" cy="-42" rx="2.4" ry="5" transform="rotate(-16 -12 -42)"/><ellipse cx="-4" cy="-48" rx="2.4" ry="5"/><ellipse cx="8" cy="-46" rx="2.4" ry="5" transform="rotate(10 8 -46)"/><ellipse cx="17" cy="-38" rx="2.4" ry="5" transform="rotate(24 17 -38)"/><ellipse cx="23" cy="-24" rx="2.4" ry="5" transform="rotate(40 23 -24)"/><ellipse cx="-21" cy="-30" rx="2.4" ry="5" transform="rotate(-30 -21 -30)"/></g>
+        <circle r="5" fill="#b9a14a"/>
       </g>
-      <!-- sprig A: iris, two poppies, little blue and pink blooms -->
+      <path id="wcLong" d="M0 0 C 26 -36 78 -84 168 -98 C 122 -56 60 -18 0 0Z" fill="url(#wcLeaf)"/>
+      <!-- A: two lilies on one stem with long leaves -->
       <g id="wcA" filter="url(#wcF)">
-        <g fill="none" stroke="#6fa27a" stroke-width="3.4" stroke-linecap="round" opacity=".9">
-          <path d="M160 440 C 150 380 120 320 98 178"/><path d="M164 440 C 170 370 190 300 206 128"/><path d="M158 440 C 156 360 152 280 150 86"/>
-          <path d="M162 440 C 200 380 250 330 292 250"/><path d="M156 440 C 120 390 70 350 28 300"/>
-        </g>
-        <g opacity=".95">
-          <use href="#wcLf" transform="translate(150 360) rotate(-40)"/><use href="#wcLf" transform="translate(152 330) rotate(-150) scale(.9)"/>
-          <use href="#wcLf" transform="translate(170 380) rotate(-20) scale(1.1)"/><use href="#wcLf" transform="translate(150 300) rotate(-160)"/>
-          <use href="#wcLf" transform="translate(158 400) rotate(-165) scale(1.1)"/><use href="#wcLf" transform="translate(120 330) rotate(-60) scale(.8)"/>
-          <use href="#wcLf" transform="translate(200 330) rotate(-30) scale(.85)"/><use href="#wcLf" transform="translate(240 340) rotate(-10) scale(.9)"/>
-          <use href="#wcLf" transform="translate(90 360) rotate(-150) scale(.9)"/><use href="#wcLf" transform="translate(60 330) rotate(-170) scale(.8)"/>
-          <use href="#wcLf" transform="translate(152 240) rotate(-35) scale(.7)"/><use href="#wcLf" transform="translate(152 220) rotate(-145) scale(.7)"/>
-          <use href="#wcLf" transform="translate(185 250) rotate(-20) scale(.7)"/>
-        </g>
-        <use href="#wcIris" transform="translate(150 90)" style="--pf:url(#wcLilac)"/>
-        <use href="#wcPoppy" transform="translate(98 172) scale(1.15)" style="--pf:url(#wcCoral)"/>
-        <use href="#wcPoppy" transform="translate(206 126) scale(.95)" style="--pf:url(#wcPeach)"/>
-        <use href="#wcSmall" transform="translate(292 250) scale(1.3)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(262 284) scale(1.1)" style="--pf:url(#wcBlue)"/>
-        <use href="#wcSmall" transform="translate(236 322) scale(1.2)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(28 300) scale(1.3)" style="--pf:url(#wcBlue)"/>
-        <use href="#wcSmall" transform="translate(58 334) scale(1.1)" style="--pf:url(#wcBlue)"/>
-        <use href="#wcSmall" transform="translate(62 262) scale(1.3)" style="--pf:url(#wcPink)"/><use href="#wcSmall" transform="translate(252 206) scale(1.2)" style="--pf:url(#wcPink)"/>
-        <use href="#wcSmall" transform="translate(112 252) scale(1)" style="--pf:url(#wcPink)"/>
-        <ellipse cx="188" cy="58" rx="8" ry="15" fill="url(#wcPink)" transform="rotate(14 188 58)"/>
+        <g fill="none" stroke="#7d9858" stroke-width="7" stroke-linecap="round"><path d="M190 520 C 192 430 196 340 214 214"/><path d="M196 440 C 170 400 140 372 126 352"/></g>
+        <use href="#wcLong" transform="translate(196 470) rotate(-18)"/><use href="#wcLong" transform="translate(192 420) rotate(-170) scale(.95)"/>
+        <use href="#wcLong" transform="translate(200 380) rotate(-32) scale(.8)"/><use href="#wcLong" transform="translate(194 330) rotate(-155) scale(.7)"/>
+        <use href="#wcLily" transform="translate(214 150) scale(1.05) rotate(14)"/>
+        <use href="#wcLily" transform="translate(120 346) scale(.86) rotate(-24)"/>
       </g>
-      <!-- sprig B: a leaning spray with a poppy on top -->
+      <!-- B: one lily with a bud -->
       <g id="wcB" filter="url(#wcF)">
-        <g fill="none" stroke="#6fa27a" stroke-width="3.2" stroke-linecap="round" opacity=".9">
-          <path d="M40 380 C 50 300 90 220 150 76"/><path d="M62 380 C 84 330 140 282 190 250"/>
-        </g>
-        <g opacity=".95">
-          <use href="#wcLf" transform="translate(48 330) rotate(-30) scale(1.1)"/><use href="#wcLf" transform="translate(52 300) rotate(-155)"/>
-          <use href="#wcLf" transform="translate(70 262) rotate(-40)"/><use href="#wcLf" transform="translate(84 236) rotate(-150) scale(.9)"/>
-          <use href="#wcLf" transform="translate(106 190) rotate(-45) scale(.85)"/><use href="#wcLf" transform="translate(116 168) rotate(-145) scale(.8)"/>
-          <use href="#wcLf" transform="translate(100 316) rotate(-35) scale(.9)"/><use href="#wcLf" transform="translate(140 286) rotate(-30) scale(.8)"/>
-        </g>
-        <use href="#wcPoppy" transform="translate(150 70) scale(1.05)" style="--pf:url(#wcCoral)"/>
-        <use href="#wcIris" transform="translate(190 246) scale(.62)" style="--pf:url(#wcLilac)"/>
-        <use href="#wcSmall" transform="translate(176 122) scale(1.3)" style="--pf:url(#wcBlue)"/><use href="#wcSmall" transform="translate(118 148) scale(1.2)" style="--pf:url(#wcBlue)"/>
-        <use href="#wcSmall" transform="translate(150 190) scale(1.1)" style="--pf:url(#wcBlue)"/>
-        <use href="#wcSmall" transform="translate(76 232) scale(1.3)" style="--pf:url(#wcPink)"/><use href="#wcSmall" transform="translate(58 300) scale(1.2)" style="--pf:url(#wcPink)"/>
+        <g fill="none" stroke="#7d9858" stroke-width="7" stroke-linecap="round"><path d="M150 520 C 160 430 170 340 176 250"/><path d="M156 400 C 200 360 230 330 244 296"/></g>
+        <path d="M244 296 C 232 280 232 252 244 238 C 256 252 256 280 244 296Z" fill="url(#wcPetalB)"/>
+        <use href="#wcLong" transform="translate(154 470) rotate(-165) scale(.95)"/><use href="#wcLong" transform="translate(162 410) rotate(-24) scale(.9)"/>
+        <use href="#wcLong" transform="translate(168 340) rotate(-160) scale(.75)"/>
+        <use href="#wcLily" transform="translate(172 170) scale(1.1) rotate(-10)"/>
       </g>
     </defs>
   </svg>
@@ -955,7 +921,7 @@
 
 
   <section class="scene" id="about">
-    <svg class="flora hide-sm" viewBox="0 0 320 440" style="right:1%;top:-6px;transform:scaleX(-1) rotate(-4deg)" aria-hidden="true"><use href="#wcA"/></svg>
+    <svg class="flora hide-sm" viewBox="0 0 360 520" style="right:1%;top:-6px;transform:scaleX(-1) rotate(-4deg)" aria-hidden="true"><use href="#wcA"/></svg>
     <div class="scene-bg" id="aboutBg"></div>
     <div class="inner">
       <div class="heading reveal"><h2>a little <em>about me</em></h2></div>
@@ -969,7 +935,7 @@
   </div>
 
   <section class="scene" id="projects">
-    <svg class="flora hide-sm" viewBox="0 0 220 380" style="right:2%;top:-26px;width:clamp(170px,17vw,260px)" aria-hidden="true"><use href="#wcB"/></svg>
+    <svg class="flora hide-sm" viewBox="0 0 360 520" style="right:2%;top:-26px;" aria-hidden="true"><use href="#wcB"/></svg>
     <div class="scene-bg" id="projectsBg"></div>
     <div class="inner">
       <div class="heading reveal"><h2>recent <em>projects</em></h2></div>
@@ -988,7 +954,7 @@
   </section>
 
   <section class="scene" id="journey">
-    <svg class="flora hide-sm" viewBox="0 0 320 440" style="right:-2%;top:40%;transform:rotate(14deg);opacity:.5" aria-hidden="true"><use href="#wcA"/></svg>
+    <svg class="flora hide-sm" viewBox="0 0 360 520" style="right:-2%;top:40%;transform:rotate(14deg)" aria-hidden="true"><use href="#wcA"/></svg>
     <div class="wash" style="width:620px;height:520px;right:-180px;top:40px;background:radial-gradient(circle, rgba(150,194,236,.65), transparent 70%)"></div>
     <div class="wash" style="width:420px;height:380px;left:-160px;bottom:10%;background:radial-gradient(circle, rgba(172,206,241,.6), transparent 70%)"></div>
     
@@ -1014,7 +980,7 @@
   </section>
 
   <section class="scene" id="photos">
-    <svg class="flora hide-sm" viewBox="0 0 220 380" style="right:3%;top:-14px;width:clamp(170px,17vw,260px);transform:scaleX(-1)" aria-hidden="true"><use href="#wcB"/></svg>
+    <svg class="flora hide-sm" viewBox="0 0 360 520" style="right:3%;top:-14px;transform:scaleX(-1)" aria-hidden="true"><use href="#wcB"/></svg>
     <div class="wash" style="width:600px;height:500px;right:-200px;top:0;background:radial-gradient(circle, rgba(172,206,241,.6), transparent 70%)"></div>
     
     <div class="inner">
@@ -1047,7 +1013,7 @@
   </section>
 
   <section class="scene contact" id="hi">
-    <svg class="flora hide-sm" viewBox="0 0 320 440" style="left:-1%;bottom:-20px;transform:rotate(-8deg);width:clamp(180px,20vw,300px)" aria-hidden="true"><use href="#wcA"/></svg>
+    <svg class="flora hide-sm" viewBox="0 0 360 520" style="left:-1%;bottom:-20px;transform:rotate(-8deg);width:clamp(180px,20vw,300px)" aria-hidden="true"><use href="#wcA"/></svg>
     
     <div class="scene-bg" id="contactBg"></div>
     <div class="inner contact-split">
@@ -1120,7 +1086,7 @@
     </div>
   </div>
 
-  <script src="content.js?v=20261123n"></script>
+  <script src="content.js?v=20261123p"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     const S = window.SITE;
@@ -1149,64 +1115,13 @@
       const back = ["me-beach-sunset.jpg", "concert.jpg", "friend-brunch.jpg"].map((f) => ph(f, ""));
       const card = (ids, cls, sig) => `<div class="booth-card ${cls}">${ids.map((i) => `<img src="${heroPhotos[i].src}" alt="photo" data-hero="${i}">`).join("")}<span class="sig">${sig}</span></div>`;
       hero.classList.add("v2");
-      hero.innerHTML = `<div class="hero-sky" aria-hidden="true"></div><svg class="hero-scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><radialGradient id="hsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e2c0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e2c0" stop-opacity="0"/></radialGradient><filter id="hsBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-          <!-- sun and glow -->
-          <ellipse cx="800" cy="170" rx="330" ry="120" fill="url(#hsGlow)"/>
-          <circle cx="800" cy="170" r="118" fill="#f3d9b6" opacity=".55"/>
-          <circle cx="800" cy="170" r="92" fill="#f1d3ab"/>
-          <!-- far hills -->
-          <path d="M300 170 C 380 148, 470 148, 570 170 Z" fill="#c4c1de"/>
-          <path d="M1180 170 C 1240 140, 1320 138, 1390 150 C 1450 142, 1520 150, 1600 170 Z" fill="#b9b7d8"/>
-          <path d="M0 170 L0 126 C 60 108, 112 120, 172 102 C 242 82, 302 118, 364 112 C 424 106, 474 140, 548 170 Z" fill="#a9a8cf"/>
-          <!-- water -->
-          <rect x="0" y="168" width="1600" height="170" fill="#9db0d2"/>
-          <rect x="0" y="168" width="1600" height="24" fill="#b6c5df"/>
-          <rect x="0" y="192" width="1600" height="32" fill="#a9bad8"/>
-          <rect x="0" y="224" width="1600" height="40" fill="#97abcf"/>
-          <rect x="0" y="264" width="1600" height="74" fill="#8499c1"/>
-          
-          
-          <ellipse cx="800" cy="214" rx="92" ry="44" fill="#f4dbb7" opacity=".6" filter="url(#hsBlur)"/>
-          <!-- sailboat -->
-          <g transform="translate(905 200)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M-6 -50 L-6 36 L-38 36 Z" fill="#fff9f1"/>
-            <path d="M4 -58 L4 36 L50 36 Z" fill="#f2b8c0"/>
-            <path d="M-40 40 H40 L28 58 H-28 Z" fill="#fffaf3"/>
-            <path d="M-1 -62 V40" fill="none"/>
-            <path d="M-1 -64 L15 -58 L-1 -52 Z" fill="#3b4460"/>
-            <path d="M-26 68h52M-14 77h28" stroke="#3b4460" stroke-opacity=".28" stroke-width="3" fill="none"/>
-          </g>
-          
-          <!-- sand -->
-          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332 L1600 420 L0 420 Z" fill="#ebd3b3"/>
-          <path d="M0 336 C 200 316, 420 350, 640 332 S 1100 312, 1300 336 S 1500 326, 1600 332" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".92"/>
-          <path d="M0 348 C 200 330, 420 362, 640 346 S 1100 326, 1300 350 S 1500 340, 1600 346" fill="none" stroke="#f5e6d1" stroke-width="10" stroke-linecap="round" opacity=".9"/>
-          <g fill="#cfae8a" opacity=".55"><circle cx="150" cy="384" r="2.5"/><circle cx="260" cy="398" r="2"/><circle cx="410" cy="380" r="2.5"/><circle cx="520" cy="402" r="2"/><circle cx="830" cy="388" r="2.5"/><circle cx="960" cy="404" r="2"/><circle cx="1120" cy="384" r="2.5"/><circle cx="1260" cy="400" r="2"/><circle cx="1420" cy="386" r="2.5"/></g>
-          <!-- your dog, sitting on the sand and looking out at the water -->
-          <g transform="translate(690 298)" stroke="#3b4460" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <ellipse cx="46" cy="94" rx="40" ry="5" fill="#3b4460" stroke="none" opacity=".16"/>
-            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke-width="9"/>
-            <path d="M14 90 C 0 88, -2 72, 8 66" fill="none" stroke="#fff" stroke-width="5.4"/>
-            <path d="M16 92 C 8 68, 22 40, 46 36 C 62 34, 72 46, 72 64 L72 92 Z" fill="#fff"/>
-            <rect x="60" y="62" width="10" height="30" rx="5" fill="#fff"/>
-            <path d="M62 22 C 50 24, 46 40, 52 50 C 60 48, 64 36, 62 24 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
-            <circle cx="66" cy="32" r="18" fill="#fff"/>
-            <path d="M84 16 C 96 20, 98 36, 90 46 C 82 42, 80 28, 82 18 Z" fill="#e7c697" stroke="#c9a272" stroke-width="2"/>
-            <circle cx="72" cy="31" r="3.2" fill="#3b4460" stroke="none"/><circle cx="73.2" cy="29.8" r="1" fill="#fff" stroke="none"/>
-            <ellipse cx="82" cy="39" rx="9" ry="7" fill="#fff"/>
-            <ellipse cx="88" cy="36" rx="3.4" ry="2.6" fill="#3b4460" stroke="none"/>
-            <path d="M84 42 q3 3 6 0" fill="none" stroke-width="1.8"/>
-            <ellipse cx="62" cy="40" rx="4" ry="2.4" fill="#f7a9bb" opacity=".6" stroke="none"/>
-          </g>
-        </svg><div class="strip-grid">
+      hero.innerHTML = `<div class="hero-lilies" aria-hidden="true"><svg class="hl hl1" viewBox="0 0 360 520"><use href="#wcA"/></svg><svg class="hl hl2" viewBox="0 0 360 520"><use href="#wcB"/></svg></div><div class="strip-grid">
         ${textBlock("", S.heroLine)}
         <div class="booth">${card(back, "back", "")}${card(front, "", "")}
         </div></div>
-        <div class="wash" style="width:520px;height:420px;left:-140px;top:34%;background:radial-gradient(circle, rgba(255,214,150,.75), transparent 70%)"></div>
-        <div class="wash" style="width:460px;height:400px;right:-120px;bottom:-80px;background:radial-gradient(circle, rgba(247,165,160,.7), transparent 70%)"></div>
-        <div class="wash" style="width:380px;height:320px;right:22%;top:-80px;background:radial-gradient(circle, rgba(150,194,236,.6), transparent 70%)"></div>
-        `;
+        <div class="wash" style="width:520px;height:420px;left:-140px;top:8%;background:radial-gradient(circle, rgba(249,200,212,.75), transparent 70%)"></div>
+        <div class="wash" style="width:460px;height:400px;right:-120px;bottom:-60px;background:radial-gradient(circle, rgba(245,170,188,.6), transparent 70%)"></div>
+        <div class="wash" style="width:380px;height:320px;right:22%;top:-80px;background:radial-gradient(circle, rgba(150,194,236,.6), transparent 70%)"></div>`;
     }
     hero.addEventListener("click", (e) => {
       const t = e.target.closest("[data-hero]");
