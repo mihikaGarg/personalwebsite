@@ -45,6 +45,9 @@ window.SITE = {
         { src: P("beach-surfboard.jpg"), caption: "" },
         { src: P("beach-sunset.jpg"), caption: "" },
         { src: P("ferry-sunset.jpg"), caption: "" },
+        { src: P("santa-cruz-lighthouse.jpg"), caption: "" },
+        { src: P("costa-rica-view.jpg"), caption: "" },
+        { src: P("beach-birds.jpg"), caption: "" },
       ],
     },
     {
@@ -53,6 +56,7 @@ window.SITE = {
       story: "",
       photos: [
         { src: P("dog-me.jpg"), caption: "" },
+        { src: P("dog-lick.jpg"), caption: "" },
         { src: P("dog-1.jpg"), caption: "" },
         { src: P("dog-3.jpg"), caption: "" },
         { src: P("dog-selfie.jpg"), caption: "" },
@@ -87,6 +91,10 @@ window.SITE = {
         { src: P("friends-balloons.jpg"), caption: "" },
         { src: P("friend-berkeley.jpg"), caption: "" },
         { src: P("friend-beach.jpg"), caption: "" },
+        { src: P("friends-house.jpg"), caption: "" },
+        { src: P("friends-pergola.jpg"), caption: "" },
+        { src: P("friends-prom.jpg"), caption: "" },
+        { src: P("friends-holi.jpg"), caption: "" },
       ],
     },
     {
